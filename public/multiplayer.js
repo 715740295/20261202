@@ -1,4 +1,5 @@
 const SERVER_URL = 'https://cfchen58.synology.me:3443'; // 設定老師全班共用的多人伺服器網址。
+const ROOM_ID = '715740295.github.io'; // 使用這個 GitHub Pages 網域作為全班共用遊戲房間。
 (() => { // 封裝遊戲頁面與老師官方 MP API 的整合程式。
   let joined = false; // 記錄本機玩家是否已成功加入共用伺服器。
   let localId = null; // 保存伺服器分配給本機玩家的識別碼。
@@ -73,7 +74,7 @@ const SERVER_URL = 'https://cfchen58.synology.me:3443'; // 設定老師全班共
     joined = false; // 開始連線前清除先前的加入狀態。
     joinButton.textContent = '連線中…'; // 提示玩家目前正在連線。
     setStatus(`正在連線至 ${SERVER_URL}…`); // 顯示固定的共用伺服器網址。
-    MP.connect(SERVER_URL, { name, look, room: '' }); // 只透過老師官方 MP API 連線並自動加入 GitHub Pages 同房間。
+    MP.connect(SERVER_URL, { name, look, room: ROOM_ID }); // 只透過老師官方 MP API 連線並加入對應 GitHub Pages 網址的共用房間。
   }); // 結束加入遊戲按鈕處理。
 
   chatForm.addEventListener('submit', (event) => { // 使用官方 MP API 傳送聊天訊息。
