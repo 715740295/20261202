@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>浮島漫遊 3D 場景</title>
+
+    <link rel="stylesheet" type="text/css" href="style.css">
+
+    <script src="libraries/p5.min.js"></script>
+    <script src="libraries/p5.sound.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+    <script src="scene.js"></script>
+  </head>
+
+  <body>
+    <aside id="player-panel" aria-label="玩家角色設定">
+      <h1>玩家角色</h1>
+      <label for="player-name">暱稱</label>
+      <input id="player-name" type="text" value="玩家" maxlength="12" autocomplete="off">
+      <label for="character-id">角色編號</label>
+      <input id="character-id" type="number" value="0" min="0" max="5" step="1">
+      <label for="player-shirt">上衣顏色</label>
+      <input id="player-shirt" type="color" value="#e76f51">
+      <label for="player-hair">頭髮顏色</label>
+      <input id="player-hair" type="color" value="#392a22">
+      <label class="player-option" for="player-hat">
+        <input id="player-hat" type="checkbox">
+        戴帽子
+      </label>
+      <label class="player-option" for="player-backpack">
+        <input id="player-backpack" type="checkbox">
+        背背包
+      </label>
+      <label class="player-option" for="player-pet">
+        <input id="player-pet" type="checkbox">
+        帶著寵物
+      </label>
+      <button id="join-game" type="button">連線／加入遊戲</button>
+      <p id="network-status" role="status">尚未連線至多人伺服器。</p>
+      <p id="player-status" role="status">使用方向鍵移動，或點擊步道／集章標籤前往。</p>
+    </aside>
+    <aside id="quiz-panel" aria-labelledby="quiz-title" aria-live="polite" hidden>
+      <h2 id="quiz-title"></h2>
+      <p id="quiz-prompt"></p>
+      <div id="quiz-options" role="group" aria-label="數學題目答案選項"></div>
+    </aside>
+    <aside id="stamp-info" aria-live="polite">
+      <strong id="stamp-info-title">數學集章任務</strong>
+      <p id="stamp-description">走進地圖上的空心橘圈回答數學選擇題，答對即可完成該地點。</p>
+    </aside>
+    <aside id="leaderboard" aria-live="polite">
+      <strong>多人排行榜</strong>
+      <ol id="rank-list"></ol>
+    </aside>
+    <aside id="chat-panel" aria-label="多人聊天">
+      <strong>班級聊天</strong>
+      <ol id="chat-list" aria-live="polite"></ol>
+      <form id="chat-form">
+        <input id="chat-input" type="text" maxlength="120" placeholder="輸入訊息…" autocomplete="off">
+        <button type="submit">傳送</button>
+      </form>
+    </aside>
+    <script src="https://cfchen58.synology.me:3443/mp.js"></script>
+    <script src="multiplayer.js"></script>
+    <script src="sketch.js"></script>
+  </body>
+</html>

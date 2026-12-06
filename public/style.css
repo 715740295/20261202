@@ -1,0 +1,359 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #bfeaf4;
+}
+
+.three-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+}
+
+canvas.p5Canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+  pointer-events: auto;
+}
+
+#player-panel {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px 12px;
+  width: min(270px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 14px;
+  color: #233d48;
+  background: rgba(248, 253, 255, 0.94);
+  box-shadow: 0 8px 24px rgba(31, 69, 82, 0.18);
+  font: 13px/1.35 system-ui, sans-serif;
+}
+
+#player-panel h1 {
+  grid-column: 1 / -1;
+  margin: 0 0 2px;
+  font-size: 16px;
+}
+
+#player-panel > label:not(.player-option) {
+  grid-column: 1;
+}
+
+#player-panel input[type="text"],
+#player-panel input[type="number"],
+#player-panel input[type="url"] {
+  grid-column: 2;
+  width: 130px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid #c7d7dc;
+  border-radius: 7px;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+}
+
+#player-panel input[type="number"],
+#player-panel input[type="url"] {
+  padding: 6px 8px;
+  border: 1px solid #c7d7dc;
+  border-radius: 7px;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+}
+
+#join-game,
+#reset-round {
+  grid-column: 1 / -1;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid #78a8b7;
+  border-radius: 8px;
+  color: #233d48;
+  background: #e8f5f8;
+  cursor: pointer;
+  font: 600 13px/1.3 system-ui, sans-serif;
+}
+
+#join-game:hover,
+#reset-round:hover {
+  background: #d7edf2;
+}
+
+#player-panel input[type="color"] {
+  grid-column: 2;
+  width: 48px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid #c7d7dc;
+  border-radius: 7px;
+  background: #fff;
+}
+
+#player-panel .player-option {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#player-panel input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: #3d8297;
+}
+
+#player-status,
+#network-status {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  color: #55727c;
+  font-size: 12px;
+}
+
+#stamp-info {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 3;
+  width: min(320px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 12px;
+  color: #233d48;
+  background: rgba(248, 253, 255, 0.94);
+  box-shadow: 0 8px 24px rgba(31, 69, 82, 0.16);
+  font: 13px/1.45 system-ui, sans-serif;
+}
+
+#stamp-info strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+#stamp-description {
+  margin: 0;
+  color: #55727c;
+}
+
+#quiz-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 4;
+  width: min(360px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 16px;
+  color: #233d48;
+  background: rgba(248, 253, 255, 0.97);
+  box-shadow: 0 12px 32px rgba(31, 69, 82, 0.28);
+  font: 14px/1.45 system-ui, sans-serif;
+  transform: translate(-50%, -50%);
+}
+
+#quiz-panel[hidden] {
+  display: none;
+}
+
+#leaderboard {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 3;
+  width: min(270px, calc(100vw - 32px));
+  max-height: 42vh;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 12px;
+  color: #233d48;
+  background: rgba(248, 253, 255, 0.94);
+  box-shadow: 0 8px 24px rgba(31, 69, 82, 0.16);
+  font: 12px/1.4 system-ui, sans-serif;
+}
+
+#leaderboard strong {
+  display: block;
+  font-size: 14px;
+}
+
+#rank-list {
+  margin: 6px 0 10px;
+  padding-left: 22px;
+}
+
+#rank-list:empty::after {
+  content: "尚無玩家資料";
+  color: #55727c;
+}
+
+#leaderboard label {
+  display: block;
+  margin: 6px 0 3px;
+}
+
+#leaderboard input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid #c7d7dc;
+  border-radius: 7px;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+}
+
+#chat-panel {
+  position: fixed;
+  right: 304px;
+  bottom: 16px;
+  z-index: 3;
+  width: min(280px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 12px;
+  color: #233d48;
+  background: rgba(248, 253, 255, 0.94);
+  box-shadow: 0 8px 24px rgba(31, 69, 82, 0.16);
+  font: 12px/1.4 system-ui, sans-serif;
+}
+
+#chat-panel strong {
+  display: block;
+  font-size: 14px;
+}
+
+#chat-list {
+  max-height: 120px;
+  overflow: auto;
+  margin: 6px 0;
+  padding-left: 20px;
+}
+
+#chat-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+}
+
+#chat-input {
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid #c7d7dc;
+  border-radius: 7px;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+}
+
+#chat-form button {
+  padding: 6px 9px;
+  border: 1px solid #78a8b7;
+  border-radius: 7px;
+  color: #233d48;
+  background: #e8f5f8;
+  cursor: pointer;
+  font: inherit;
+}
+
+#quiz-title {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+#quiz-prompt {
+  margin: 0 0 16px;
+  color: #30464e;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+}
+
+#quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.quiz-option {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #e4a34f;
+  border-radius: 10px;
+  color: #49351f;
+  background: #fff7e9;
+  cursor: pointer;
+  font: 600 15px/1.3 system-ui, sans-serif;
+}
+
+.quiz-option:hover,
+.quiz-option:focus-visible {
+  border-color: #d97716;
+  background: #ffe8c7;
+  outline: 2px solid rgba(217, 119, 22, 0.24);
+  outline-offset: 1px;
+}
+
+@media (max-width: 520px) {
+  #player-panel {
+    top: auto;
+    right: 10px;
+    bottom: 10px;
+    width: min(245px, calc(100vw - 20px));
+    gap: 6px 10px;
+    padding: 11px;
+  }
+
+  #leaderboard {
+    top: 10px;
+    right: 10px;
+    bottom: auto;
+    width: min(210px, calc(100vw - 20px));
+    max-height: 24vh;
+    padding: 9px 10px;
+  }
+
+  #chat-panel {
+    right: auto;
+    bottom: 10px;
+    left: 10px;
+    width: min(250px, calc(100vw - 270px));
+    min-width: 170px;
+    padding: 9px 10px;
+  }
+
+  #stamp-info {
+    top: 190px;
+    bottom: auto;
+    left: 10px;
+    width: min(190px, calc(100vw - 20px));
+    padding: 9px 10px;
+  }
+
+  #quiz-panel {
+    width: min(360px, calc(100vw - 24px));
+    padding: 15px;
+  }
+}

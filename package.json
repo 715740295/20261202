@@ -1,0 +1,14 @@
+{
+  "name": "floating-islands-multiplayer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "以 Express 與 Socket.IO 提供浮島遊戲多人連線伺服器",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  }
+}
